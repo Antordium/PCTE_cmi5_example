@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Awareness Training</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-layer"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="course-wrapper">
+        <!-- Header -->
+        <header class="course-header">
+            <h1>CYBERSECURITY AWARENESS</h1>
+            <h2>Protecting Your Digital World - Training Course</h2>
+        </header>
+
+        <!-- Progress -->
+        <div class="progress-container">
+            <div class="progress-header">
+                <span>Course Progress</span>
+                <span id="progressPct">0%</span>
+            </div>
+            <div class="progress-bar-outer">
+                <div class="progress-bar-inner" id="progressBar"></div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav-container" id="navContainer">
+            <button class="nav-btn active" data-section="0">Video</button>
+            <button class="nav-btn locked" data-section="1">Introduction</button>
+            <button class="nav-btn locked" data-section="2">Phishing</button>
+            <button class="nav-btn locked" data-section="3">Passwords</button>
+            <button class="nav-btn locked" data-section="4">Social Engineering</button>
+            <button class="nav-btn locked" data-section="5">Malware</button>
+            <button class="nav-btn locked" data-section="6">Safe Browsing</button>
+            <button class="nav-btn locked" data-section="7">Data Protection</button>
+            <button class="nav-btn locked" data-section="8">Incident Response</button>
+            <button class="nav-btn locked" data-section="9">Scenario</button>
+            <button class="nav-btn locked" data-section="10">Quiz</button>
+        </nav>
+
+        <!-- SECTION 0: VIDEO -->
+        <section class="section active" id="section0">
+            <h2 class="section-title">Module 1: Video Overview</h2>
+
+            <div class="info-box requirements">
+                <h3>Video Player Requirements</h3>
+                <ul>
+                    <li><strong>Progress tracking</strong> - Cannot skip ahead past your maximum watched position</li>
+                    <li><strong>90% completion required</strong> - Must watch 90% to unlock the next modules</li>
+                    <li><strong>Completion badge</strong> - Visual confirmation when you reach the threshold</li>
+                    <li><strong>Progress saved</strong> - Your progress is saved if you leave and return</li>
+                </ul>
+            </div>
+
+            <div class="video-wrapper">
+                <div class="video-area">
+                    <div class="upload-zone" id="uploadZone" style="display: none;">
+                        <div class="upload-icon">🎬</div>
+                        <div class="upload-title">Drop your training video here</div>
+                        <div class="upload-hint">or click to browse (MP4, WebM, OGG)</div>
+                        <input type="file" id="videoInput" accept="video/*" style="display: none;">
+                    </div>
+                    <video id="courseVideo" playsinline controls>
+                        <source src="videos/training_video.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video.
+                    </video>
+                </div>
+                <div class="video-controls-panel">
+                    <div class="video-progress-track" id="videoTrack">
+                        <div class="video-progress-watched" id="watchedBar"></div>
+                        <div class="video-progress-current" id="currentBar"></div>
+                        <div class="threshold-line"></div>
+                        <div class="threshold-label">90%</div>
+                    </div>
+                    <div class="video-info-row">
+                        <div class="video-time">
+                            <span id="currentTime">0:00</span> / <span id="totalTime">0:00</span>
+                        </div>
+                        <div class="video-status">
+                            <span class="watch-percent" id="watchPct">0% watched</span>
+                            <span class="completion-badge" id="completeBadge">Complete!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p><strong>Video Summary:</strong> This introductory video covers the fundamentals of cybersecurity awareness, including common threats, best practices, and your role in maintaining organizational security.</p>
+
+            <div class="btn-row">
+                <button class="btn btn-primary" id="continueBtn0" disabled onclick="goToSection(1)">Continue to Next Module</button>
+            </div>
+        </section>
+
+        <!-- SECTION 1: Introduction to Cybersecurity -->
+        <section class="section" id="section1">
+            <h2 class="section-title">Module 2: Introduction to Cybersecurity</h2>
+
+            <h3 class="section-subtitle">2.1 Why Cybersecurity Matters</h3>
+            <p>Cybersecurity is everyone's responsibility. As cyber threats continue to evolve and become more sophisticated, understanding how to protect yourself and your organization is critical. This training will equip you with the knowledge to identify threats and respond appropriately.</p>
+
+            <div class="image-box">
+                <img src="images/cyber_overview.png" alt="Cybersecurity Overview">
+                <div class="image-caption">The cybersecurity landscape: threats, defenses, and your role in protection</div>
+            </div>
+
+            <h3 class="section-subtitle">2.2 Core Security Concepts</h3>
+            <p>Click each tab below to learn about fundamental security principles. <strong>You must visit all four tabs to continue.</strong></p>
+
+            <div class="tabs-wrapper">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" data-tab="t1" onclick="switchTab(this,'t1')">Confidentiality</button>
+                    <button class="tab-btn" data-tab="t2" onclick="switchTab(this,'t2')">Integrity</button>
+                    <button class="tab-btn" data-tab="t3" onclick="switchTab(this,'t3')">Availability</button>
+                    <button class="tab-btn" data-tab="t4" onclick="switchTab(this,'t4')">Defense in Depth</button>
+                </div>
+                <div class="tabs-body">
+                    <div class="tab-content active" id="t1">
+                        <h4>Confidentiality</h4>
+                        <p>Confidentiality ensures that sensitive information is only accessible to authorized individuals. This includes protecting personal data, trade secrets, and classified information from unauthorized access or disclosure.</p>
+                    </div>
+                    <div class="tab-content" id="t2">
+                        <h4>Integrity</h4>
+                        <p>Integrity ensures that data remains accurate, complete, and unaltered during storage and transmission. Any unauthorized modifications to data should be detected and prevented through checksums, digital signatures, and access controls.</p>
+                    </div>
+                    <div class="tab-content" id="t3">
+                        <h4>Availability</h4>
+                        <p>Availability ensures that information and systems are accessible when needed by authorized users. This involves maintaining systems, implementing redundancy, and protecting against attacks that could disrupt services.</p>
+                    </div>
+                    <div class="tab-content" id="t4">
+                        <h4>Defense in Depth</h4>
+                        <p>Defense in depth is a security strategy that employs multiple layers of protection. If one layer fails, others remain to prevent or mitigate an attack. This includes firewalls, antivirus, training, access controls, and monitoring.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pro-tip">
+                <span class="pro-tip-icon">TIP</span>
+                <span>Remember: Security is only as strong as its weakest link. Often, that weak link is human behavior, which is why this training is so important.</span>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="goToSection(0)">Previous</button>
+                <button class="btn btn-primary" id="continueBtn1" disabled onclick="goToSection(2)">Continue</button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Phishing Attacks -->
+        <section class="section" id="section2">
+            <h2 class="section-title">Module 3: Recognizing Phishing Attacks</h2>
+
+            <h3 class="section-subtitle">3.1 What is Phishing?</h3>
+            <p>Phishing is a type of social engineering attack where attackers attempt to deceive you into revealing sensitive information, such as passwords, credit card numbers, or personal data, by disguising as a trustworthy entity.</p>
+
+            <h4 class="section-subheading">Common Types of Phishing</h4>
+            <div class="method-box recommended">
+                <h4>EMAIL PHISHING (Most Common)</h4>
+                <p>Fraudulent emails that appear to come from legitimate sources like banks, colleagues, or popular services. They often contain urgent language and malicious links or attachments.</p>
+            </div>
+
+            <div class="image-box">
+                <img src="images/phishing_email.png" alt="Phishing Email Example">
+                <div class="image-caption">Example phishing email with highlighted red flags: suspicious sender, urgent language, and malicious link</div>
+            </div>
+
+            <h4 class="section-subheading">Other Phishing Variants</h4>
+            <div class="method-box manual">
+                <h4>SPEAR PHISHING & WHALING</h4>
+                <p><strong>Spear Phishing:</strong> Targeted attacks aimed at specific individuals using personalized information.<br>
+                <strong>Whaling:</strong> Phishing attacks specifically targeting executives and high-level personnel.</p>
+            </div>
+
+            <div class="info-box critical">
+                <h3>RED FLAGS TO WATCH FOR</h3>
+                <ul>
+                    <li><strong>Urgent or threatening language</strong> - "Your account will be closed!"</li>
+                    <li><strong>Suspicious sender address</strong> - Misspelled domains or unusual addresses</li>
+                    <li><strong>Generic greetings</strong> - "Dear Customer" instead of your name</li>
+                    <li><strong>Requests for sensitive information</strong> - Passwords, SSN, credit cards</li>
+                    <li><strong>Suspicious links or attachments</strong> - Hover over links before clicking</li>
+                </ul>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="goToSection(1)">Previous</button>
+                <button class="btn btn-primary" onclick="markComplete(2); goToSection(3)">Continue</button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Password Security -->
+        <section class="section" id="section3">
+            <h2 class="section-title">Module 4: Password Security</h2>
+
+            <h3 class="section-subtitle">4.1 Creating Strong Passwords</h3>
+            <p>Passwords are often the first line of defense for your accounts. A weak password can be cracked in seconds, while a strong one can take centuries to break.</p>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h4>Password Length</h4>
+                        <span class="accordion-arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-inner">
+                            <p>Longer passwords are exponentially harder to crack. Aim for at least <strong>16 characters</strong> when possible.</p>
+                            <p><strong>Example:</strong> A 6-character password can be cracked in seconds. A 16-character password could take millions of years.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h4>Complexity Requirements</h4>
+                        <span class="accordion-arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-inner">
+                            <p>Use a mix of uppercase, lowercase, numbers, and special characters. However, length is more important than complexity alone.</p>
+                            <p><strong>Good:</strong> MyDogLoves2Play!InThePark</p>
+                            <p><strong>Bad:</strong> P@ssw0rd (short and predictable)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h4>Password Managers</h4>
+                        <span class="accordion-arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-inner">
+                            <p>Password managers generate and store strong, unique passwords for each account. You only need to remember one master password.</p>
+                            <div class="pro-tip">
+                                <span class="pro-tip-icon">TIP</span>
+                                <span>Use an organization-approved password manager to securely store all your credentials.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-box">
+                <img src="images/password_strength.png" alt="Password Strength Comparison">
+                <div class="image-caption">Password strength comparison showing time to crack different password types</div>
+            </div>
+
+            <h3 class="section-subtitle">4.2 Multi-Factor Authentication (MFA)</h3>
+            <div class="info-box success">
+                <h3>ALWAYS ENABLE MFA</h3>
+                <p>MFA adds an extra layer of security by requiring something you know (password) PLUS something you have (phone, security key) or something you are (fingerprint, face).</p>
+                <p><strong>Even if your password is compromised, MFA can prevent unauthorized access.</strong></p>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="goToSection(2)">Previous</button>
+                <button class="btn btn-primary" onclick="markComplete(3); goToSection(4)">Continue</button>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Social Engineering -->
+        <section class="section" id="section4">
+            <h2 class="section-title">Module 5: Social Engineering Tactics</h2>
+
+            <h3 class="section-subtitle">5.1 Understanding Social Engineering</h3>
+            <p>Social engineering exploits human psychology rather than technical vulnerabilities. Attackers manipulate people into divulging confidential information or performing actions that compromise security.</p>
+
+            <div class="example-box">
+                <h4>Common Manipulation Techniques</h4>
+                <div class="example-query">"Hi, this is IT support. We've detected suspicious activity on your account and need your password to verify your identity."</div>
+                <p><strong>Red Flag:</strong> Legitimate IT will NEVER ask for your password!</p>
+            </div>
+
+            <div class="image-box">
+                <img src="images/social_engineering.png" alt="Social Engineering Tactics">
+                <div class="image-caption">Common social engineering tactics: pretexting, baiting, quid pro quo, and tailgating</div>
+            </div>
+
+            <h3 class="section-subtitle">5.2 Types of Social Engineering Attacks</h3>
+
+            <table class="data-table">
+                <tr>
+                    <th>Attack Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><span style="color: var(--neon-cyan);">Pretexting</span></td>
+                    <td>Creating a fabricated scenario to extract information (e.g., posing as IT, HR, or a vendor)</td>
+                </tr>
+                <tr>
+                    <td><span style="color: var(--neon-cyan);">Baiting</span></td>
+                    <td>Offering something enticing (USB drives, downloads) containing malware</td>
+                </tr>
+                <tr>
+                    <td><span style="color: var(--neon-cyan);">Tailgating</span></td>
+                    <td>Following an authorized person into a restricted area without proper credentials</td>
+                </tr>
+                <tr>
+                    <td><span style="color: var(--neon-cyan);">Quid Pro Quo</span></td>
+                    <td>Offering a service or benefit in exchange for information or access</td>
+                </tr>
+            </table>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="goToSection(3)">Previous</button>
+                <button class="btn btn-primary" onclick="markComplete(4); goToSection(5)">Continue</button>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Malware Protection -->
+        <section class="section" id="section5">
+            <h2 class="section-title">Module 6: Understanding & Preventing Malware</h2>
+
+            <h3 class="section-subtitle">6.1 Types of Malware</h3>
+            <p>Malware (malicious software) is designed to damage, disrupt, or gain unauthorized access to computer systems. <strong>Click each card to flip and learn more:</strong></p>
+
+            <div class="flip-cards-grid">
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-front">
+                            <div class="card-icon">&#128274;</div>
+                            <h3>RANSOMWARE</h3>
+                            <p class="flip-hint">Click to flip</p>
+                        </div>
+                        <div class="flip-back">
+                            <h4 style="color: var(--seafoam);">How Ransomware Works</h4>
+                            <p>Encrypts your files and demands payment (ransom) for the decryption key. Prevention includes regular backups, updated software, and avoiding suspicious downloads. <strong>Never pay the ransom!</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-front caution">
+                            <div class="card-icon">&#128375;</div>
+                            <h3>TROJANS</h3>
+                            <p class="flip-hint">Click to flip</p>
+                        </div>
+                        <div class="flip-back">
+                            <h4 style="color: var(--warning-yellow);">Hidden Threats</h4>
+                            <p>Disguised as legitimate software, trojans create backdoors for attackers. They may steal data, install additional malware, or give attackers remote access to your system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-box">
+                <img src="images/malware_types.png" alt="Types of Malware">
+                <div class="image-caption">Overview of malware types: viruses, worms, trojans, ransomware, spyware, and adware</div>
+            </div>
+
+            <h3 class="section-subtitle">6.2 Malware Prevention</h3>
+            <div class="workflow">
+                <div class="workflow-step">Keep your operating system and software up to date</div>
+                <div class="workflow-step">Use reputable antivirus/anti-malware software</div>
+                <div class="workflow-step">Never download software from untrusted sources</div>
+                <div class="workflow-step">Be cautious with email attachments and links</div>
+                <div class="workflow-step">Regularly back up important data</div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="goToSection(4)">Previous</button>
+                <button class="btn btn-primary" onclick="markComplete(5); goToSection(6)">Continue</button>
+            </div>
+        </section>
+
+        <!-- SECTION 6: Safe Browsing -->
+        <section class="section" id="section6">
+            <h2 class="section-title">Module 7: Safe Browsing Practices</h2>
+
+            <h3 class="section-subtitle">7.1 Browser Security</h3>
+            <p>Your web browser is a primary attack vector. Following safe browsing practices significantly reduces your risk of compromise.</p>
+
+            <div class="info-box warning">
+                <h3>UNSAFE BROWSING RISKS</h3>
+                <ul>
+                    <li><strong>Drive-by downloads:</strong> Malware automatically downloads when visiting malicious sites</li>
+                    <li><strong>Fake websites:</strong> Lookalike sites designed to steal credentials</li>
+                    <li><strong>Malicious ads:</strong> Compromised advertisements that install malware</li>
+                    <li><strong>Browser exploits:</strong> Attacks targeting outdated browser vulnerabilities</li>
+                </ul>
+            </div>
+
+            <div class="image-box">
+                <img src="images/safe_browsing.png" alt="Safe Browsing Indicators">
+                <div class="image-caption">Browser security indicators: HTTPS padlock, certificate warnings, and URL verification</div>
+            </div>
+
+            <h3 class="section-subtitle">7.2 Best Practices</h3>
+            <div class="method-box recommended">
+                <h4>CHECK FOR HTTPS</h4>
+                <p>Always verify the padlock icon and "https://" before entering sensitive information. HTTPS encrypts data between your browser and the website.</p>
+            </div>
+
+            <div class="pro-tip">
+                <span class="pro-tip-icon">TIP</span>
+                <span>When in doubt about a website's legitimacy, type the URL directly instead of clicking links. Hover over links to preview the actual destination.</span>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="goToSection(5)">Previous</button>
+                <button class="btn btn-primary" onclick="markComplete(6); goToSection(7)">Continue</button>
+            </div>
+        </section>
+
+        <!-- SECTION 7: Data Protection -->
+        <section class="section" id="section7">
+            <h2 class="section-title">Module 8: Data Protection & Privacy</h2>
+
+            <h3 class="section-subtitle">8.1 Protecting Sensitive Data</h3>
+            <p>Data protection is crucial for maintaining privacy and preventing breaches. Understanding how to handle sensitive information is essential for all employees.</p>
+
+            <h4 class="section-subheading">Data Classification Levels</h4>
+            <table class="data-table">
+                <tr>
+                    <th>Classification</th>
+                    <th>Description</th>
+                    <th>Handling Requirements</th>
+                </tr>
+                <tr>
+                    <td><span style="color: var(--incorrect-red);">Confidential</span></td>
+                    <td>Highly sensitive data (PII, financial, medical)</td>
+                    <td>Encryption, strict access controls, secure disposal</td>
+                </tr>
+                <tr>
+                    <td><span style="color: var(--warning-yellow);">Internal</span></td>
+                    <td>Business-sensitive information</td>
+                    <td>Limited sharing, access controls</td>
+                </tr>
+                <tr>
+                    <td><span style="color: var(--seafoam);">Public</span></td>
+                    <td>Information approved for public release</td>
+                    <td>Standard handling procedures</td>
+                </tr>
+            </table>
+
+            <div class="image-box">
+                <img src="images/data_protection.png" alt="Data Protection Practices">
+                <div class="image-caption">Data lifecycle: creation, storage, transmission, and secure disposal</div>
+            </div>
+
+            <h3 class="section-subtitle">8.2 Secure Data Handling</h3>
+            <div class="info-box success">
+                <h3>KEY DATA PROTECTION PRACTICES</h3>
+                <ul>
+                    <li><strong>Encrypt sensitive data</strong> at rest and in transit</li>
+                    <li><strong>Use secure file sharing</strong> tools approved by your organization</li>
+                    <li><strong>Lock your workstation</strong> when stepping away</li>
+                    <li><strong>Securely dispose</strong> of documents and storage devices</li>
+                    <li><strong>Limit data access</strong> to those who need it (least privilege)</li>
+                </ul>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="goToSection(6)">Previous</button>
+                <button class="btn btn-primary" onclick="markComplete(7); goToSection(8)">Continue</button>
+            </div>
+        </section>
+
+        <!-- SECTION 8: Incident Response -->
+        <section class="section" id="section8">
+            <h2 class="section-title">Module 9: Incident Response</h2>
+
+            <h3 class="section-subtitle">9.1 Recognizing a Security Incident</h3>
+            <p>Knowing how to identify and respond to security incidents quickly can minimize damage and prevent further compromise.</p>
+
+            <div class="info-box critical">
+                <h3>SIGNS OF A POTENTIAL INCIDENT</h3>
+                <ul>
+                    <li><strong>Unusual account activity</strong> - Login attempts from unknown locations</li>
+                    <li><strong>Unexpected system behavior</strong> - Slow performance, crashes, pop-ups</li>
+                    <li><strong>Missing or modified files</strong> - Unexplained changes to data</li>
+                    <li><strong>Suspicious emails sent</strong> - Emails you didn't send in your outbox</li>
+                    <li><strong>Security alerts</strong> - Warnings from antivirus or security tools</li>
+                </ul>
+            </div>
+
+            <div class="image-box">
+                <img src="images/incident_response.png" alt="Incident Response Steps">
+                <div class="image-caption">Incident response workflow: identify, contain, eradicate, recover, and learn</div>
+            </div>
+
+            <h3 class="section-subtitle">9.2 What To Do</h3>
+            <div class="workflow">
+                <div class="workflow-step"><strong>DON'T PANIC</strong> - Stay calm and avoid making hasty decisions</div>
+                <div class="workflow-step"><strong>DISCONNECT</strong> - If possible, disconnect from the network to prevent spread</div>
+                <div class="workflow-step"><strong>DON'T DELETE</strong> - Preserve evidence for investigation</div>
+                <div class="workflow-step"><strong>REPORT IMMEDIATELY</strong> - Contact your IT security team or helpdesk</div>
+                <div class="workflow-step"><strong>DOCUMENT</strong> - Note what happened, when, and what you observed</div>
+            </div>
+
+            <div class="pro-tip">
+                <span class="pro-tip-icon">TIP</span>
+                <span>Report suspicious activity even if you're not sure it's an incident. It's better to report and be wrong than to ignore a real threat.</span>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="goToSection(7)">Previous</button>
+                <button class="btn btn-primary" onclick="markComplete(8); goToSection(9)">Continue</button>
+            </div>
+        </section>
+
+        <!-- SECTION 9: Scenario -->
+        <section class="section" id="section9">
+            <h2 class="section-title">Module 10: Practical Scenario</h2>
+
+            <div class="scenario-container">
+                <div class="scenario-title">Scenario: Suspicious Activity at Work</div>
+                <p class="scenario-desc">You arrive at work on Monday morning and notice several unusual things: your computer seems slower than normal, your colleague received a strange email that appears to be from you (but you didn't send it), and you see a login notification from an unfamiliar location. Work through the following decision points to practice your response.</p>
+            </div>
+
+            <div class="decision-block" id="dec1">
+                <h4 class="section-subheading">Decision Point 1: Initial Response</h4>
+                <p class="decision-question">Given these warning signs, what should be your FIRST action?</p>
+                <div class="decision-choices">
+                    <div class="decision-choice" onclick="handleDecision(1,this,'correct')"><strong>A.</strong> Report to IT security immediately and document what you've observed</div>
+                    <div class="decision-choice" onclick="handleDecision(1,this,'wrong')"><strong>B.</strong> Wait and see if things get worse before taking action</div>
+                    <div class="decision-choice" onclick="handleDecision(1,this,'partial')"><strong>C.</strong> Run a virus scan and continue working if it finds nothing</div>
+                </div>
+                <div class="decision-result" id="result1"></div>
+            </div>
+
+            <div class="decision-block" id="dec2" style="display:none;">
+                <h4 class="section-subheading">Decision Point 2: Email Investigation</h4>
+                <p class="decision-question">Your colleague forwards you the suspicious email supposedly from you. What should you look for to determine if your account was compromised?</p>
+                <div class="decision-choices">
+                    <div class="decision-choice" onclick="handleDecision(2,this,'correct')"><strong>A.</strong> Check the email headers for the actual sending address and your sent folder for unfamiliar messages</div>
+                    <div class="decision-choice" onclick="handleDecision(2,this,'wrong')"><strong>B.</strong> Reply to the email to see if it bounces back</div>
+                    <div class="decision-choice" onclick="handleDecision(2,this,'wrong')"><strong>C.</strong> Delete the email and forget about it</div>
+                </div>
+                <div class="decision-result" id="result2"></div>
+            </div>
+
+            <div class="decision-block" id="dec3" style="display:none;">
+                <h4 class="section-subheading">Decision Point 3: Protecting Your Account</h4>
+                <p class="decision-question">IT confirms your account was compromised. What steps should be taken to secure it?</p>
+                <div class="decision-choices">
+                    <div class="decision-choice" onclick="handleDecision(3,this,'wrong')"><strong>A.</strong> Change your password to a slightly different version of the old one</div>
+                    <div class="decision-choice" onclick="handleDecision(3,this,'correct')"><strong>B.</strong> Create a completely new, strong password, enable MFA, and review all recent account activity</div>
+                    <div class="decision-choice" onclick="handleDecision(3,this,'wrong')"><strong>C.</strong> Just enable MFA; the password is probably fine</div>
+                </div>
+                <div class="decision-result" id="result3"></div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="goToSection(8)">Previous</button>
+                <button class="btn btn-primary" id="continueBtn9" disabled onclick="markComplete(9); goToSection(10)">Continue to Quiz</button>
+            </div>
+        </section>
+
+        <!-- SECTION 10: Quiz -->
+        <section class="section" id="section10">
+            <h2 class="section-title">Knowledge Check Quiz</h2>
+
+            <div class="quiz-settings">
+                <h3>Quiz Randomization Active</h3>
+                <ul>
+                    <li><strong>Test Bank:</strong> 15 total questions</li>
+                    <li><strong>Questions Per Attempt:</strong> 5 randomly selected</li>
+                    <li><strong>Answer Shuffling:</strong> Answer positions randomize each attempt</li>
+                    <li><strong>Passing Score:</strong> 80% (4 of 5 correct)</li>
+                    <li><strong>Attempts:</strong> Unlimited (new combination each time)</li>
+                </ul>
+            </div>
+
+            <p>Complete the quiz below. Questions have been randomly selected from the test bank, and answer positions have been shuffled.</p>
+
+            <div class="quiz-area" id="quizArea"></div>
+
+            <div class="quiz-results-panel" id="quizResults">
+                <h3>Quiz Complete!</h3>
+                <div class="quiz-final-score" id="finalScore">0%</div>
+                <p class="quiz-result-message" id="resultMessage"></p>
+                <div class="btn-row">
+                    <button class="btn btn-secondary" onclick="resetQuiz()">Retake Quiz</button>
+                    <button class="btn btn-primary" id="finishBtn" style="display:none;" onclick="finishCourse()">Finish Course</button>
+                </div>
+            </div>
+
+            <div class="btn-row" id="quizBtns">
+                <button class="btn btn-secondary" onclick="goToSection(9)">Previous</button>
+                <button class="btn btn-primary" id="submitQuizBtn" onclick="submitQuiz()">Submit Quiz</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="cmi5.js"></script>
+    <script src="course.js"></script>
+</body>
+</html>

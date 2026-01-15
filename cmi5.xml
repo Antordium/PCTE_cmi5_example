@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<courseStructure xmlns="https://w3id.org/xapi/profiles/cmi5/v1/CourseStructure.xsd">
+    <course id="https://training.example.com/cybersecurity-awareness">
+        <title>
+            <langstring lang="en-US">Cybersecurity Awareness Training</langstring>
+        </title>
+        <description>
+            <langstring lang="en-US">Comprehensive cybersecurity awareness training covering phishing, password security, social engineering, malware, safe browsing, data protection, and incident response. This course is designed to help users identify and respond to common cyber threats.</langstring>
+        </description>
+    </course>
+
+    <au id="https://training.example.com/cybersecurity-awareness/au1">
+        <title>
+            <langstring lang="en-US">Cybersecurity Awareness Course</langstring>
+        </title>
+        <description>
+            <langstring lang="en-US">Complete training on cybersecurity awareness and best practices</langstring>
+        </description>
+        <url>index.html</url>
+        <launchMethod>AnyWindow</launchMethod>
+        <moveOn>Passed</moveOn>
+        <masteryScore>0.8</masteryScore>
+
+        <objectives>
+            <objective id="obj1">
+                <title>
+                    <langstring lang="en-US">Identify Phishing Attacks</langstring>
+                </title>
+                <description>
+                    <langstring lang="en-US">Recognize phishing emails, spear phishing, and whaling attacks</langstring>
+                </description>
+            </objective>
+            <objective id="obj2">
+                <title>
+                    <langstring lang="en-US">Password Security</langstring>
+                </title>
+                <description>
+                    <langstring lang="en-US">Create and manage strong passwords, understand MFA</langstring>
+                </description>
+            </objective>
+            <objective id="obj3">
+                <title>
+                    <langstring lang="en-US">Social Engineering Awareness</langstring>
+                </title>
+                <description>
+                    <langstring lang="en-US">Identify and respond to social engineering tactics</langstring>
+                </description>
+            </objective>
+            <objective id="obj4">
+                <title>
+                    <langstring lang="en-US">Malware Prevention</langstring>
+                </title>
+                <description>
+                    <langstring lang="en-US">Understand types of malware and prevention strategies</langstring>
+                </description>
+            </objective>
+            <objective id="obj5">
+                <title>
+                    <langstring lang="en-US">Safe Browsing</langstring>
+                </title>
+                <description>
+                    <langstring lang="en-US">Practice safe browsing habits and verify website security</langstring>
+                </description>
+            </objective>
+            <objective id="obj6">
+                <title>
+                    <langstring lang="en-US">Data Protection</langstring>
+                </title>
+                <description>
+                    <langstring lang="en-US">Handle sensitive data appropriately according to classification</langstring>
+                </description>
+            </objective>
+            <objective id="obj7">
+                <title>
+                    <langstring lang="en-US">Incident Response</langstring>
+                </title>
+                <description>
+                    <langstring lang="en-US">Recognize and respond to security incidents appropriately</langstring>
+                </description>
+            </objective>
+        </objectives>
+    </au>
+</courseStructure>
